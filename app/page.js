@@ -1,488 +1,587 @@
-"use client";
-
-import { useState } from "react";
-import projectsData from "../lib/projects";
 import Link from "next/link";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BrainCircuit,
+  Briefcase,
+  Calculator,
+  CodeXml,
+  Cpu,
+  Database,
+  FileDown,
+  FlaskConical,
+  Globe,
+  GraduationCap,
+  Hammer,
+  Mail,
+  MapPin,
+  Receipt,
+  Send,
+  Smartphone,
+} from "lucide-react";
+import Navbar from "@/components/Navbar";
+import Reveal from "@/components/Reveal";
+import Counter from "@/components/Counter";
+import CardGlow from "@/components/CardGlow";
+import Typewriter from "@/components/Typewriter";
+import SkillBar from "@/components/SkillBar";
+import Spotlight from "@/components/Spotlight";
+import { GithubIcon, Icon, LinkedinIcon, PlayStoreIcon, XIcon } from "@/components/Icons";
+import {
+  accountingModules,
+  androidApps,
+  education,
+  experience,
+  personalInfo as me,
+  skillGroups,
+  skills,
+  specializations,
+  stats,
+} from "@/lib/data";
+import projects from "@/lib/projects";
 
-export default function Home() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeScreenshot, setActiveScreenshot] = useState(null);
-  const personalInfo = {
-    name: "Dawood Waheed",
-    title: "Full Stack Developer",
-    location: "Rawalpindi, Pakistan",
-    email: "dawood.tech@gmail.com",
-    phone: "",
-    resume: "/DawoodWaheed(FullStackCv).pdf",
-    bio: "Versatile Full Stack Developer and Android engineer specializing in modern web technologies, Kotlin mobile development, AI automation, and real-time applications. Passionate about building scalable solutions that combine cutting-edge frameworks with intelligent systems.",
-    about: [
-      "I'm a versatile Full Stack Developer with strong expertise across Android development, web development, backend systems, and AI integration. I specialize in building end-to-end digital solutions that combine performance, scalability, and intelligent automation.",
-      "On the mobile side, I develop native Android applications using Kotlin along with modern architecture patterns such as MVVM and MVI. I also have experience in cross-platform development using React Native, enabling efficient multi-platform solutions with consistent user experience.",
-      "For web development, I work with modern frontend and backend technologies including React, Next.js, Node.js, and RESTful APIs, building responsive and scalable applications. My backend experience includes working with databases such as PostgreSQL, MySQL, Firebase, and MongoDB, designing efficient data models and secure system architectures.",
-      "I also integrate AI capabilities into applications, including LLM-powered chatbots, automation agents, and intelligent workflows. My work involves combining AI models with real-world applications to enhance user experience and productivity.",
-      "Currently, I am working as an Android Developer in the fintech domain at United Bank Limited (UBL), contributing to enterprise-grade mobile banking solutions focused on performance, security, and scalability.",
-      "At present, I am focused on developing enterprise-level systems such as Learning Management Systems and AI-driven platforms, with a strong emphasis on clean architecture, scalability, and performance optimization. I enjoy working on complex, impactful projects and continuously expanding my expertise across modern technologies."
-    ],
-    skills: [
-      { name: "Next.js", level: 90 },
-      { name: "React", level: 90 }, 
-      { name: "Android / Kotlin", level: 85 },
-       { name: "ReactNative", level: 85 },
-      
-      { name: "Node.js", level: 88 },
-      { name: "Express.js", level: 85 },
-      { name: "JavaScript/TypeScript", level: 90 },
-      { name: "PostgreSQL", level: 85 },
-      { name: "MySQL", level: 88 },
-      { name: "Firebase", level: 85 },
-      { name: "WebSockets", level: 82 },
-      { name: "AI/LLM Integration", level: 80 },
-      { name: "MongoDB", level: 80 },
-      { name: "RESTful APIs", level: 90 },
-    ],
-    projects: projectsData,
-    experience: [
-      {
-        company: "Al Shams Tech",
-        position: "Full Stack Developer",
-        period: "March 2024 - Present",
-        description: "Leading development of EduTrack LMS, a comprehensive Learning Management System. Architected and implemented hybrid database solutions combining Firebase and PostgreSQL for optimal performance. Integrated WebSockets for real-time communication, Firebase Cloud Messaging for push notifications, and developed role-based access control systems. Built responsive interfaces for web and mobile platforms, ensuring seamless user experience across all devices.",
-      },
-         {
-       company: "O3 Interfaces",
-       position: "Android Developer",
-       period: "Jan 2025 - Present",
-       description: "Developing and maintaining enterprise-grade Android applications for United Bank Limited (UBL). Implementing modern Android solutions using Kotlin, Jetpack Compose, MVVM/MVI architecture, Coroutines, Flow, and Dependency Injection. Collaborating with cross-functional teams to deliver secure, scalable, and high-performance fintech features. Contributing to digital banking solutions, API integrations, state management, performance optimization, and code quality improvements while following industry best practices and banking security standards."    },
-    ],
-    education: [
-      {
-        degree: "Bachelor of Science in Computer Science",
-        institution: "Arid Agriculture University",
-        year: "2025",
-      },
-    ],
-    socialLinks: {
-      github: "https://github.com/Sigma23-spec",
-      linkedin: "http://www.linkedin.com/in/dawood-waheed-17247725b",
-      twitter: "",
-      portfolio: "https://edutrack-dev.vercel.app/admin/dashboard",
-    },
-  };
+const techStack = [
+  "Kotlin", "Jetpack Compose", "MVVM / MVI", "Coroutines", "Room", "Hilt", "Next.js", "React",
+  "React Native", "Node.js", "Express", "PostgreSQL", "MySQL", "MongoDB", "Firebase", "WebSockets", "LLMs", "AI Agents",
+];
 
+// Hero orbit: har node ek ring par angle (--a) par
+const orbit = [
+  { inset: "0%", speed: "46s", dir: "normal", cdir: "reverse", cls: "", nodes: [[Smartphone, 0], [CodeXml, 90], [Database, 180], [BrainCircuit, 270]] },
+  { inset: "17%", speed: "34s", dir: "reverse", cdir: "normal", cls: "solid", nodes: [[Calculator, 30], [Globe, 150], [Cpu, 270]] },
+];
+
+function Heading({ eyebrow, title, text }) {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-sky-50 via-blue-50 via-indigo-50 to-violet-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 relative overflow-hidden">
-      {activeScreenshot && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 p-4">
-          <div className="relative w-full max-w-4xl rounded-3xl overflow-hidden bg-slate-900 shadow-2xl ring-1 ring-white/10">
-            <button
-              type="button"
-              onClick={() => setActiveScreenshot(null)}
-              className="absolute top-4 right-4 z-10 inline-flex items-center justify-center rounded-full bg-slate-900/90 p-2 text-slate-200 shadow-lg shadow-black/20 transition hover:bg-slate-800"
-            >
-              <span className="sr-only">Close screenshot</span>
-              ✕
-            </button>
-            <img
-              src={activeScreenshot.src}
-              alt={activeScreenshot.alt}
-              className="w-full max-h-[80vh] object-contain bg-slate-950"
-            />
-            <div className="border-t border-slate-800 px-6 py-4 bg-slate-950 text-slate-200 text-sm">
-              {activeScreenshot.title}
-            </div>
-          </div>
-        </div>
+    <div className="mx-auto mb-12 max-w-2xl text-center sm:mb-16">
+      <Reveal><span className="eyebrow"><i /> {eyebrow}</span></Reveal>
+      <Reveal delay={0.1}>
+        <h2 className="font-display mt-5 text-3xl font-bold tracking-tight sm:text-5xl">{title}</h2>
+      </Reveal>
+      {text && (
+        <Reveal delay={0.2}>
+          <p className="mt-4 text-[var(--muted)]">{text}</p>
+        </Reveal>
       )}
-      {/* Animated background elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 left-10 w-64 h-64 sm:w-96 sm:h-96 bg-blue-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-float"></div>
-        <div className="absolute top-40 right-10 w-64 h-64 sm:w-96 sm:h-96 bg-indigo-300 rounded-full mix-blend-multiply filter blur-3xl opacity-25 animate-float" style={{animationDelay: '1s'}}></div>
-        <div className="absolute -bottom-8 left-1/2 w-64 h-64 sm:w-96 sm:h-96 bg-violet-300 rounded-full mix-blend-multiply filter blur-3xl opacity-25 animate-float" style={{animationDelay: '2s'}}></div>
-        <div className="absolute top-1/2 right-1/4 w-56 h-56 sm:w-80 sm:h-80 bg-cyan-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float" style={{animationDelay: '1.5s'}}></div>
+    </div>
+  );
+}
+
+function Social({ href, label, children }) {
+  if (!href) return null;
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="social">
+      {children}
+    </a>
+  );
+}
+
+/* ------------------------------ HERO ------------------------------ */
+function Hero() {
+  return (
+    <section id="top" className="relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24">
+      <div className="bg-grid" />
+      <div className="blob" style={{ width: 480, height: 480, background: "var(--teal)", top: -140, left: -140 }} />
+      <div className="blob" style={{ width: 420, height: 420, background: "var(--cyan)", bottom: -160, right: -100, animationDelay: "-6s" }} />
+      <div className="particles" aria-hidden="true">
+        {Array.from({ length: 18 }).map((_, i) => (
+          <span key={i} style={{ "--x": `${(i * 53) % 100}%`, "--t": `${9 + (i % 6) * 2}s`, "--d": `${-(i * 1.3)}s`, "--s": `${2 + (i % 3)}px` }} />
+        ))}
       </div>
 
-      {/* Navigation */}
-      <nav className="fixed top-0 w-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-lg z-50 border-b border-blue-200/50 dark:border-slate-800 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4">
-          <div className="flex justify-between items-center">
-            <h1 className="text-lg sm:text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent animate-fade-in">
-              <span className="hidden sm:inline">{personalInfo.name}</span>
-              <span className="sm:hidden">DW</span>
+      <div className="container-x relative grid items-center gap-14 sm:gap-16 lg:grid-cols-[1.15fr_1fr]">
+        <div>
+          <Reveal>
+            <span className="eyebrow"><i /> Open to work</span>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <p className="font-display mt-6 text-lg text-[var(--muted)] sm:text-xl">Hi, I&apos;m</p>
+            <h1 className="font-display hero-title mt-1 text-[2.7rem] font-bold leading-[1.02] tracking-tight sm:text-7xl lg:text-[5.4rem]">
+              {me.name.split(" ")[0]} <span className="grad-text">{me.name.split(" ").slice(1).join(" ")}</span>
             </h1>
-            <div className="hidden md:flex gap-4 lg:gap-6">
-              <a href="#about" className="text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-300 relative group">
-                About
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-600 to-purple-600 group-hover:w-full transition-all duration-300"></span>
+          </Reveal>
+          <Reveal delay={0.2}>
+            <p className="font-display mt-5 min-h-[2.2em] text-2xl font-semibold sm:text-3xl">
+              <Typewriter words={me.roles} />
+            </p>
+          </Reveal>
+          <Reveal delay={0.3}>
+            <p className="mt-5 max-w-xl text-lg leading-8 text-[var(--muted)]">{me.bio}</p>
+          </Reveal>
+          <Reveal delay={0.4} className="mt-9 flex flex-wrap gap-4">
+            <a href="#contact" className="btn btn-primary">Hire Me <ArrowRight size={18} /></a>
+            <a href="#apps" className="btn btn-ghost"><PlayStoreIcon size={16} /> Android Apps</a>
+            {me.resume && (
+              <a href={me.resume} target="_blank" rel="noopener noreferrer" download="Dawood_Waheed_CV.pdf" className="btn btn-ghost">
+                <FileDown size={17} /> Resume
               </a>
-              <a href="#skills" className="text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-300 relative group">
-                Skills
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-600 to-purple-600 group-hover:w-full transition-all duration-300"></span>
-              </a>
-              <a href="#experience" className="text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-300 relative group">
-                Experience
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-600 to-purple-600 group-hover:w-full transition-all duration-300"></span>
-              </a>
-              <a href="#projects" className="text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-300 relative group">
-                Projects
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-600 to-purple-600 group-hover:w-full transition-all duration-300"></span>
-              </a>
-              <a href="#contact" className="text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-300 relative group">
-                Contact
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-600 to-purple-600 group-hover:w-full transition-all duration-300"></span>
-              </a>
-            </div>
-            {/* Mobile Menu Button */}
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-              aria-label="Toggle menu"
-            >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                {mobileMenuOpen ? (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                ) : (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                )}
-              </svg>
-            </button>
-          </div>
-          {/* Mobile Menu */}
-          {mobileMenuOpen && (
-            <div className="md:hidden mt-4 pb-4 space-y-2 animate-fade-in-up">
-              <a 
-                href="#about" 
-                onClick={() => setMobileMenuOpen(false)}
-                className="block px-4 py-2 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-slate-800 rounded-lg transition-all duration-300"
-              >
-                About
-              </a>
-              <a 
-                href="#skills" 
-                onClick={() => setMobileMenuOpen(false)}
-                className="block px-4 py-2 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-slate-800 rounded-lg transition-all duration-300"
-              >
-                Skills
-              </a>
-              <a 
-                href="#experience" 
-                onClick={() => setMobileMenuOpen(false)}
-                className="block px-4 py-2 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-slate-800 rounded-lg transition-all duration-300"
-              >
-                Experience
-              </a>
-              <a 
-                href="#projects" 
-                onClick={() => setMobileMenuOpen(false)}
-                className="block px-4 py-2 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-slate-800 rounded-lg transition-all duration-300"
-              >
-                Projects
-              </a>
-              <a 
-                href="#contact" 
-                onClick={() => setMobileMenuOpen(false)}
-                className="block px-4 py-2 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-slate-800 rounded-lg transition-all duration-300"
-              >
-                Contact
-              </a>
-            </div>
-          )}
+            )}
+          </Reveal>
+          <Reveal delay={0.5} className="mt-10 grid max-w-lg grid-cols-3 gap-4 sm:mt-12 sm:gap-6">
+            {stats.map((s) => (
+              <div key={s.label} className="stat">
+                <div className="font-display text-3xl font-bold text-[var(--teal-2)] sm:text-4xl">
+                  <Counter to={s.value} suffix={s.suffix} />
+                </div>
+                <div className="mt-1 text-xs text-[var(--muted)] sm:text-sm">{s.label}</div>
+              </div>
+            ))}
+          </Reveal>
         </div>
-      </nav>
 
-      {/* Hero Section */}
-      <section className="pt-24 sm:pt-32 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12 sm:mb-16">
-            <div className="w-24 h-24 sm:w-32 sm:h-32 mx-auto mb-4 sm:mb-6 rounded-full bg-gradient-to-br from-blue-500 via-purple-500 to-cyan-500 flex items-center justify-center text-white text-3xl sm:text-4xl font-bold shadow-2xl animate-float hover:scale-110 transition-transform duration-300 cursor-pointer">
-              {personalInfo.name.split(" ").map(n => n[0]).join("")}
+        <Reveal delay={0.2} variant="zoom">
+          <div className="orbit-wrap">
+            {orbit.map((r, i) => (
+              <div key={i} className={`ring ${r.cls}`} style={{ "--i": r.inset, "--s": r.speed, "--dir": r.dir, "--cdir": r.cdir }}>
+                {r.nodes.map(([NodeIcon, a], j) => (
+                  <div key={j} className="slot" style={{ "--a": `${a}deg` }}>
+                    <div className="node" style={{ "--s": r.speed, "--cdir": r.cdir }}>
+                      <span><NodeIcon size={22} /></span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ))}
+            <div className="ring" style={{ "--i": "30%", "--s": "20s", borderColor: "rgba(0,211,189,.5)" }} />
+            <div className="conic" style={{ inset: "28%" }} />
+            <div className="pulse-ring" />
+            <div className="pulse-ring" style={{ "--d": "1.2s" }} />
+            <div className="pulse-ring" style={{ "--d": "2.4s" }} />
+            <div className="core">
+              <span className="font-display text-5xl font-bold text-[#031512]">{me.initials}</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-cyan-600 bg-clip-text text-transparent mb-3 sm:mb-4 px-4 animate-fade-in-up">
-              {personalInfo.name}
-            </h1>
-            <p className="text-xl sm:text-2xl md:text-3xl text-slate-700 dark:text-slate-300 mb-2 animate-fade-in-up animate-delay-100">
-              {personalInfo.title}
-            </p>
-            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 mb-6 sm:mb-8 animate-fade-in-up animate-delay-200">
-              📍 {personalInfo.location}
-            </p>
-            <p className="max-w-2xl mx-auto text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed px-4 animate-fade-in-up animate-delay-300">
-              {personalInfo.bio}
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center mt-6 sm:mt-8 px-4 animate-fade-in-up animate-delay-400">
-              <a
-                href="#contact"
-                className="w-full sm:w-auto px-6 py-3 bg-gradient-to-r from-blue-500 to-indigo-500 text-white rounded-lg font-medium hover:from-blue-400 hover:to-indigo-400 transition-all duration-300 transform hover:scale-105 hover:shadow-xl shadow-lg text-center"
-              >
-                Get In Touch
-              </a>
-              <a
-                href="#projects"
-                className="w-full sm:w-auto px-6 py-3 border-2 border-indigo-500 text-indigo-600 dark:text-indigo-400 rounded-lg font-medium hover:bg-indigo-500 hover:text-white dark:hover:bg-indigo-500 dark:hover:text-white transition-all duration-300 transform hover:scale-105 hover:shadow-lg text-center"
-              >
-                View Work
-              </a>
-              {personalInfo.resume && (
-                <a
-                  href={personalInfo.resume}
-                  download
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full sm:w-auto px-6 py-3 bg-gradient-to-r from-violet-500 to-indigo-500 text-white rounded-lg font-medium hover:from-violet-400 hover:to-indigo-400 transition-all duration-300 transform hover:scale-105 hover:shadow-xl shadow-lg flex items-center justify-center gap-2"
-                >
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                  </svg>
-                  Download Resume
-                </a>
-              )}
+            <div className="chip-float c1" style={{ "--d": "0s" }}>
+              <PlayStoreIcon size={14} /> <span><b>{androidApps.filter((a) => a.status === "live").length} apps live</b><small>Google Play</small></span>
+            </div>
+            <div className="chip-float c2" style={{ "--d": "1.4s" }}>
+              <Briefcase size={14} /> <span><b>Raccoon Tech</b><small>Android Dev</small></span>
+            </div>
+            <div className="chip-float c3" style={{ "--d": "2.6s" }}>
+              <Receipt size={14} /> <span><b>Accounting</b><small>Software expert</small></span>
             </div>
           </div>
-        </div>
-      </section>
+        </Reveal>
+      </div>
 
-      {/* About Section */}
-      <section id="about" className="py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 bg-white/70 dark:bg-slate-800/80 backdrop-blur-md relative z-10 border-y border-blue-100/50 dark:border-slate-700">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 bg-clip-text text-transparent mb-6 text-center animate-fade-in-up px-4">
-            About Me
-          </h2>
-          <div className="max-w-3xl mx-auto text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed mb-6 sm:mb-8 space-y-5 animate-fade-in-up animate-delay-100 text-justify px-4">
-            {Array.isArray(personalInfo.about) ? (
-              personalInfo.about.map((paragraph, idx) => (
-                <p key={idx} className="animate-fade-in-up" style={{animationDelay: `${(idx + 1) * 0.1}s`}}>{paragraph}</p>
-              ))
+      <a href="#about" className="scroll-cue" aria-label="Scroll down"><i /></a>
+    </section>
+  );
+}
+
+/* ------------------------------ ABOUT ------------------------------ */
+function About() {
+  const current = experience.find((e) => e.current);
+  return (
+    <section id="about" className="section">
+      <div className="container-x">
+        <Heading eyebrow="About me" title={<>Code that ships. <span className="grad-text">Products that last.</span></>} />
+        <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr]">
+          <div className="space-y-5 text-[1.05rem] leading-8 text-[var(--muted)]">
+            {me.about.map((p, i) => (
+              <Reveal key={i} delay={i * 0.08} variant="left"><p>{p}</p></Reveal>
+            ))}
+          </div>
+          <div className="grid content-start gap-5">
+            {current && (
+              <Reveal variant="right">
+                <CardGlow className="now-card">
+                  <div className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[var(--teal-2)]">
+                    <span className="live-dot" /> Currently working at
+                  </div>
+                  <h3 className="font-display mt-3 text-2xl font-bold">{current.company}</h3>
+                  <p className="text-[var(--muted)]">{current.position} · {current.period}</p>
+                </CardGlow>
+              </Reveal>
+            )}
+            <Reveal delay={0.1} variant="right">
+              <CardGlow>
+                <div className="icon-box"><GraduationCap size={24} /></div>
+                <h3 className="font-display text-lg font-bold">Education</h3>
+                {education.map((e) => (
+                  <p key={e.degree} className="mt-1 text-sm text-[var(--muted)]">
+                    <span className="text-[var(--text)]">{e.degree}</span><br />{e.institution} · {e.year}
+                  </p>
+                ))}
+              </CardGlow>
+            </Reveal>
+            <Reveal delay={0.2} variant="right">
+              <CardGlow>
+                <div className="grid gap-3 text-sm">
+                  <p className="flex items-center gap-3"><MapPin size={18} className="text-[var(--teal-2)]" />{me.location}</p>
+                  <p className="flex items-center gap-3"><Mail size={18} className="text-[var(--teal-2)]" />
+                    <a href={`mailto:${me.email}`} className="break-all hover:text-[var(--teal-2)]">{me.email}</a>
+                  </p>
+                </div>
+              </CardGlow>
+            </Reveal>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------- SPECIALIZATION ------------------------- */
+function LedgerMock() {
+  const rows = [
+    ["INV-1042", "Al-Madina Mart", "Sale", "48,290"],
+    ["PUR-0388", "Shifa Pharma Dist.", "Purchase", "-21,750"],
+    ["INV-1043", "Bright Electric Co.", "Sale", "36,400"],
+    ["JV-0127", "Expiry write-off", "Journal", "-3,120"],
+    ["INV-1044", "City Superstore", "Sale", "19,860"],
+  ];
+  return (
+    <div className="ledger">
+      <div className="ledger-head">
+        <span className="dots"><i /><i /><i /></span>
+        <span>General Ledger · Today</span>
+      </div>
+      <div className="ledger-kpis">
+        {[["Revenue", "104,550"], ["Payables", "21,750"], ["Stock value", "1.2M"]].map(([l, v], i) => (
+          <div key={l} style={{ "--d": `${i * 0.2}s` }}>
+            <small>{l}</small><b>Rs {v}</b>
+          </div>
+        ))}
+      </div>
+      <div className="ledger-chart">
+        {[40, 62, 48, 75, 58, 88, 70, 96, 66, 82].map((h, i) => (
+          <i key={i} style={{ "--h": `${h}%`, "--d": `${i * 0.12}s` }} />
+        ))}
+      </div>
+      <div className="ledger-rows">
+        {rows.map((r, i) => (
+          <div key={r[0]} className="ledger-row" style={{ "--d": `${i * 0.6}s` }}>
+            <span className="text-[var(--teal-2)]">{r[0]}</span>
+            <span className="truncate">{r[1]}</span>
+            <span className="hidden sm:inline text-[var(--muted)]">{r[2]}</span>
+            <span className={r[3].startsWith("-") ? "text-[var(--pink)]" : "text-[var(--text)]"}>{r[3]}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Specialization() {
+  const reno = projects.find((p) => p.slug === "reno-retail");
+  return (
+    <section id="specialization" className="section bg-[var(--bg-2)] overflow-hidden">
+      <div className="container-x">
+        <Heading
+          eyebrow="Specialization"
+          title={<>Accounting software for <span className="grad-text">real businesses</span></>}
+          text="End-to-end accounting, POS and inventory systems tailored for marts, pharmaceutical businesses and electrical solution providers."
+        />
+        <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
+          <div className="grid gap-5">
+            {specializations.map((s, i) => (
+              <Reveal key={s.title} delay={i * 0.12} variant="left">
+                <CardGlow className="flex gap-5 !p-5 sm:!p-6">
+                  <div className="icon-box !mb-0 shrink-0"><Icon name={s.icon} size={24} /></div>
+                  <div>
+                    <h3 className="font-display text-xl font-bold">{s.title}</h3>
+                    <p className="mt-1.5 text-sm leading-6 text-[var(--muted)]">{s.text}</p>
+                  </div>
+                </CardGlow>
+              </Reveal>
+            ))}
+          </div>
+          <Reveal delay={0.2} variant="right">
+            <LedgerMock />
+          </Reveal>
+        </div>
+
+        <Reveal delay={0.1} className="mt-14">
+          <div className="flex flex-wrap justify-center gap-2.5">
+            {accountingModules.map((m, i) => (
+              <span key={m} className="chip chip-pop" style={{ "--d": `${i * 0.05}s` }}>
+                <i className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--teal-2)]" />{m}
+              </span>
+            ))}
+          </div>
+        </Reveal>
+        {reno?.link && (
+          <Reveal delay={0.2} className="mt-10 flex justify-center">
+            <a href={reno.link} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+              Try RenoRetail live demo <ArrowUpRight size={18} />
+            </a>
+          </Reveal>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/* --------------------------- ANDROID APPS --------------------------- */
+function AppCard({ app, index }) {
+  const live = app.status === "live";
+  const testing = app.status === "testing";
+  return (
+    <CardGlow tilt className="app-card flex h-full flex-col" style={{ "--accent": app.accent }}>
+      <div className="app-stage">
+        <div className="app-halo" />
+        <div className="app-phone" style={{ "--d": `${index * 0.7}s` }}>
+          <div className="app-notch" />
+          <div className="app-icon">
+            {app.icon ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={app.icon} alt={`${app.name} icon`} />
             ) : (
-              <p>{personalInfo.about}</p>
+              <Icon name={app.glyph} size={34} />
             )}
           </div>
-          <div className="grid sm:grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mt-8 sm:mt-12 px-4">
-            <div className="bg-gradient-to-br from-blue-100 to-indigo-100 dark:from-slate-700/50 dark:to-slate-800/50 p-5 sm:p-6 rounded-xl shadow-lg hover:shadow-2xl hover:from-blue-50 hover:to-indigo-50 transition-all duration-300 transform hover:scale-105 hover:-translate-y-1 border border-blue-200/50 dark:border-slate-600 animate-slide-in-left">
-              <h3 className="text-lg sm:text-xl font-semibold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent mb-4">
-                🎓 Education
-              </h3>
-              {personalInfo.education.map((edu, idx) => (
-                <div key={idx} className="mb-4">
-                  <p className="font-medium text-slate-900 dark:text-white">
-                    {edu.degree}
-                  </p>
-                  <p className="text-slate-600 dark:text-slate-400">
-                    {edu.institution} • {edu.year}
-                  </p>
-                </div>
-              ))}
-            </div>
-            <div className="bg-gradient-to-br from-indigo-100 to-violet-100 dark:from-slate-700/50 dark:to-slate-800/50 p-5 sm:p-6 rounded-xl shadow-lg hover:shadow-2xl hover:from-indigo-50 hover:to-violet-50 transition-all duration-300 transform hover:scale-105 hover:-translate-y-1 border border-indigo-200/50 dark:border-slate-600 animate-slide-in-right">
-              <h3 className="text-lg sm:text-xl font-semibold bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent mb-4">
-                📧 Contact Info
-              </h3>
-              <p className="text-slate-700 dark:text-slate-300">
-                {personalInfo.email}
-              </p>
-              {personalInfo.phone && (
-                <p className="text-slate-700 dark:text-slate-300 mt-2">
-                  📱 {personalInfo.phone}
-                </p>
-              )}
-            </div>
+          <div className="app-lines"><b /><b /><b /></div>
+          <div className="app-bars">
+            {[0, 1, 2, 3, 4].map((k) => <i key={k} style={{ "--d": `${k * 0.15}s` }} />)}
           </div>
         </div>
-      </section>
+      </div>
 
-      {/* Skills Section */}
-      <section id="skills" className="py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 bg-clip-text text-transparent mb-8 sm:mb-12 text-center animate-fade-in-up px-4">
-            Skills
-          </h2>
-          <div className="grid sm:grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 px-4">
-            {personalInfo.skills.map((skill, idx) => (
-              <div 
-                key={idx} 
-                className="mb-6 p-4 bg-white/70 dark:bg-slate-800/80 backdrop-blur-md rounded-xl shadow-lg hover:shadow-2xl hover:bg-white/90 transition-all duration-300 transform hover:scale-105 hover:-translate-y-1 border border-blue-100/50 dark:border-slate-700 animate-scale-in"
-                style={{animationDelay: `${idx * 0.1}s`}}
-              >
-                <div className="flex justify-between mb-2">
-                  <span className="font-medium text-slate-900 dark:text-white">
-                    {skill.name}
-                  </span>
-                  <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent font-semibold">
-                    {skill.level}%
-                  </span>
+      <div className="mt-5 flex items-center gap-2">
+        <span className={`status ${live ? "live" : testing ? "testing" : "dev"}`}>
+          {live ? (
+            <><span className="live-dot" /> Live on Google Play</>
+          ) : testing ? (
+            <><FlaskConical size={13} /> Internal testing · Not live yet</>
+          ) : (
+            <><Hammer size={13} /> In development</>
+          )}
+        </span>
+      </div>
+      <h3 className="font-display mt-3 text-xl font-bold">{app.name}</h3>
+      <p className="text-sm font-medium" style={{ color: app.accent }}>{app.tagline}</p>
+      <p className="mt-2 text-sm leading-6 text-[var(--muted)]">{app.description}</p>
+      <div className="mt-4 flex flex-wrap gap-1.5">
+        {app.tags.map((t) => <span key={t} className="tag">{t}</span>)}
+      </div>
+      <div className="mt-auto pt-6">
+        {app.playStore ? (
+          <a href={app.playStore} target="_blank" rel="noopener noreferrer" className="btn btn-primary w-full">
+            <PlayStoreIcon size={16} /> Get it on Google Play
+          </a>
+        ) : (
+          <span className="btn btn-ghost w-full" aria-disabled="true">
+            {live ? <><PlayStoreIcon size={16} /> Available on Google Play</> : <><PlayStoreIcon size={16} /> Coming soon to Google Play</>}
+          </span>
+        )}
+      </div>
+    </CardGlow>
+  );
+}
+
+function AndroidApps() {
+  const liveCount = androidApps.filter((a) => a.status === "live").length;
+  return (
+    <section id="apps" className="section overflow-hidden">
+      <div className="blob" style={{ width: 380, height: 380, background: "var(--cyan)", left: -160, top: 120 }} />
+      <div className="container-x relative">
+        <Heading
+          eyebrow="Android apps"
+          title={<>Apps shipped to <span className="grad-text">Google Play</span></>}
+          text={`AI-powered Android apps I have developed — ${liveCount} live on the Play Store, more in internal testing. Built end-to-end in Kotlin & Jetpack Compose.`}
+        />
+        <div className="mx-auto grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {androidApps.map((app, i) => (
+            <Reveal key={app.name} delay={i * 0.1} variant="zoom" className="h-full">
+              <AppCard app={app} index={i} />
+            </Reveal>
+          ))}
+        </div>
+        {me.socialLinks.playStore && (
+          <Reveal delay={0.2} className="mt-10 flex justify-center">
+            <a href={me.socialLinks.playStore} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+              <PlayStoreIcon size={16} /> View all apps on Google Play <ArrowUpRight size={16} />
+            </a>
+          </Reveal>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------ SKILLS ------------------------------ */
+function Skills() {
+  return (
+    <section id="skills" className="section bg-[var(--bg-2)]">
+      <div className="container-x">
+        <Heading eyebrow="Skills" title={<>My <span className="grad-text">tech arsenal</span></>} text="Tools and technologies I use to build production-grade software." />
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {skillGroups.map((g, i) => (
+            <Reveal key={g.title} delay={i * 0.1}>
+              <CardGlow className="h-full">
+                <div className="icon-box"><Icon name={g.icon} size={24} /></div>
+                <h3 className="font-display text-lg font-bold">{g.title}</h3>
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {g.items.map((t) => <span key={t} className="tag">{t}</span>)}
                 </div>
-                <div className="w-full bg-blue-100 dark:bg-slate-700 rounded-full h-4 overflow-hidden">
-                  <div
-                    className="bg-gradient-to-r from-blue-400 via-indigo-400 to-violet-400 h-4 rounded-full transition-all duration-1000 ease-out relative overflow-hidden hover:from-blue-500 hover:via-indigo-500 hover:to-violet-500"
-                    style={{ width: `${skill.level}%` }}
-                  >
-                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent animate-pulse"></div>
+              </CardGlow>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal delay={0.1} className="mt-8">
+          <div className="card grid gap-x-10 gap-y-6 sm:grid-cols-2">
+            {skills.map((s, i) => <SkillBar key={s.name} name={s.name} level={s.level} delay={i * 0.08} />)}
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------------------- EXPERIENCE ---------------------------- */
+function Experience() {
+  return (
+    <section id="experience" className="section">
+      <div className="container-x max-w-4xl">
+        <Heading eyebrow="Experience" title={<>Where I&apos;ve <span className="grad-text">built things</span></>} />
+        <div className="timeline">
+          {experience.map((e, i) => (
+            <Reveal key={e.company} delay={i * 0.12} variant="left" className="timeline-item">
+              <span className={`timeline-dot ${e.current ? "on" : ""}`} />
+              <CardGlow>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="eyebrow !py-1 !text-[0.7rem]">{e.period}</span>
+                  {e.current && <span className="status live"><span className="live-dot" /> Current</span>}
+                </div>
+                <h3 className="font-display mt-4 text-2xl font-bold">{e.position}</h3>
+                <p className="font-medium text-[var(--teal-2)]">{e.company}</p>
+                <p className="mt-3 text-sm leading-7 text-[var(--muted)]">{e.description}</p>
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {e.tags.map((t) => <span key={t} className="tag">{t}</span>)}
+                </div>
+              </CardGlow>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ----------------------------- PROJECTS ----------------------------- */
+function Projects() {
+  return (
+    <section id="projects" className="section bg-[var(--bg-2)]">
+      <div className="container-x">
+        <Heading eyebrow="Featured work" title={<>Selected <span className="grad-text">projects</span></>} text="Business software, platforms and mobile apps I've designed and built." />
+        <div className="grid gap-6 md:grid-cols-2">
+          {projects.map((p, i) => {
+            const href = p.link || p.prototype;
+            return (
+              <Reveal key={p.slug} delay={(i % 2) * 0.12}>
+                <CardGlow tilt className="project-card flex h-full flex-col">
+                  <div className="project-banner">
+                    <span className="font-display">{p.title.split(" ")[0]}</span>
+                    <div className="project-bars">
+                      {[45, 70, 55, 85, 62, 95].map((h, k) => <i key={k} style={{ "--h": `${h}%`, "--d": `${k * 0.15}s` }} />)}
+                    </div>
                   </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Experience Section */}
-      <section id="experience" className="py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 bg-white/70 dark:bg-slate-800/80 backdrop-blur-md relative z-10 border-y border-indigo-100/50 dark:border-slate-700">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 bg-clip-text text-transparent mb-8 sm:mb-12 text-center animate-fade-in-up px-4">
-            Experience
-          </h2>
-          <div className="space-y-6 sm:space-y-8 px-4">
-            {personalInfo.experience.map((exp, idx) => (
-              <div 
-                key={idx} 
-                className="border-l-4 bg-gradient-to-r from-blue-50/80 to-indigo-50/80 dark:from-slate-700/30 dark:to-slate-800/30 pl-4 sm:pl-6 pb-6 sm:pb-8 last:pb-0 rounded-r-xl p-4 sm:p-6 hover:shadow-2xl hover:from-blue-100 hover:to-indigo-100 transition-all duration-300 transform hover:translate-x-2 hover:-translate-y-1 border-t border-r border-b border-blue-100/50 dark:border-slate-700 animate-slide-in-left"
-                style={{
-                  borderLeftColor: idx === 0 ? 'rgb(59, 130, 246)' : 'rgb(99, 102, 241)',
-                  animationDelay: `${idx * 0.2}s`
-                }}
-              >
-                <h3 className="text-xl sm:text-2xl font-semibold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent mb-1">
-                  {exp.position}
-                </h3>
-                <p className="text-base sm:text-lg bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent dark:text-indigo-400 mb-2 font-medium">
-                  {exp.company} • {exp.period}
-                </p>
-                <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-                  {exp.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Projects Section */}
-      <section id="projects" className="py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 bg-clip-text text-transparent mb-4 sm:mb-6 text-center animate-fade-in-up px-4">
-            Featured Projects
-          </h2>
-          
-          <div className="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 px-4">
-            {personalInfo.projects.map((project, idx) => (
-              <div
-                key={idx}
-                className="bg-white/70 dark:bg-slate-800/80 backdrop-blur-md rounded-xl shadow-lg p-5 sm:p-6 hover:shadow-2xl transition-all duration-300 transform hover:scale-105 hover:-translate-y-2 border border-blue-200/50 dark:border-slate-700 group hover:bg-white/90 hover:border-indigo-300/50 animate-scale-in"
-                style={{animationDelay: `${idx * 0.15}s`}}
-              >
-                <div className="absolute inset-0 bg-gradient-to-br from-blue-400/0 to-indigo-400/0 group-hover:from-blue-400/10 group-hover:to-indigo-400/10 rounded-xl transition-all duration-300"></div>
-                <div className="relative z-10">
-                  <h3 className="text-lg sm:text-xl font-semibold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent mb-3 group-hover:from-blue-500 group-hover:to-indigo-500 transition-all duration-300">
-                    <Link href={`/projects/${project.slug}`} className="hover:underline">{project.title}</Link>
+                  <span className="mt-5 text-xs uppercase tracking-[0.18em] text-[var(--teal-2)]">{p.category}</span>
+                  <h3 className="font-display mt-2 text-2xl font-bold">
+                    <Link href={`/projects/${p.slug}`} className="hover:text-[var(--teal-2)]">{p.title}</Link>
                   </h3>
-                  <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 mb-4 leading-relaxed">
-                    {project.description}
-                  </p>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {project.tech.map((tech, techIdx) => (
-                      <span
-                        key={techIdx}
-                        className="px-3 py-1 bg-gradient-to-r from-blue-100 to-indigo-100 dark:from-blue-900/30 dark:to-indigo-900/30 text-blue-700 dark:text-blue-300 rounded-full text-sm font-medium hover:scale-110 hover:from-blue-200 hover:to-indigo-200 transition-all duration-300"
-                      >
-                        {tech}
-                      </span>
-                    ))}
+                  <p className="mt-2 text-sm leading-6 text-[var(--muted)]">{p.description}</p>
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {p.tech.map((t) => <span key={t} className="tag">{t}</span>)}
                   </div>
-                  <div className="flex items-center gap-3">
-                    {project.link ? (
-                      <a
-                        href={project.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-blue-600 dark:text-blue-400 font-medium hover:text-indigo-600 dark:hover:text-indigo-400 transition-all duration-300 inline-flex items-center gap-2 group-hover:gap-3"
-                      >
-                        View Project →
-                      </a>
-                    ) : project.prototype ? (
-                      <a
-                        href={project.prototype}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-blue-600 dark:text-blue-400 font-medium hover:text-indigo-600 dark:hover:text-indigo-400 transition-all duration-300 inline-flex items-center gap-2"
-                      >
-                        View prototype →
+                  <div className="mt-auto flex flex-wrap gap-3 pt-6">
+                    {href ? (
+                      <a href={href} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                        {p.link ? "Live project" : "View prototype"} <ArrowUpRight size={17} />
                       </a>
                     ) : (
-                      <span className="inline-flex items-center gap-2 px-3 py-2 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400 text-sm font-semibold">
-                        Prototype coming soon
-                      </span>
+                      <span className="btn btn-ghost" aria-disabled="true">Coming soon</span>
                     )}
+                    <Link href={`/projects/${p.slug}`} className="btn btn-ghost">Details</Link>
                   </div>
-                </div>
+                </CardGlow>
+              </Reveal>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------ CONTACT ------------------------------ */
+function Contact() {
+  return (
+    <section id="contact" className="section relative overflow-hidden">
+      <div className="blob" style={{ width: 440, height: 440, background: "var(--teal)", right: -160, top: 20 }} />
+      <div className="container-x relative">
+        <Reveal variant="zoom">
+          <div className="contact-card">
+            <div className="bg-grid" />
+            <div className="relative text-center">
+              <span className="eyebrow"><i /> Contact</span>
+              <h2 className="font-display mx-auto mt-6 max-w-3xl text-3xl font-bold tracking-tight sm:text-6xl">
+                Let&apos;s <span className="grad-text">get in touch</span>
+              </h2>
+              <p className="mx-auto mt-5 max-w-xl text-[var(--muted)]">
+                Open to Android and Full Stack developer roles. Feel free to reach out by email or connect with me on LinkedIn.
+              </p>
+              <div className="mt-9 flex flex-wrap justify-center gap-4">
+                <a href={`mailto:${me.email}`} className="btn btn-primary"><Send size={17} /> {me.email}</a>
+                {me.resume && (
+                  <a href={me.resume} target="_blank" rel="noopener noreferrer" download="Dawood_Waheed_CV.pdf" className="btn btn-ghost">
+                    <FileDown size={17} /> Download Resume
+                  </a>
+                )}
+              </div>
+              <div className="mt-8 flex justify-center gap-3">
+                <Social href={me.socialLinks.github} label="GitHub"><GithubIcon /></Social>
+                <Social href={me.socialLinks.linkedin} label="LinkedIn"><LinkedinIcon /></Social>
+                <Social href={me.socialLinks.twitter} label="X / Twitter"><XIcon /></Social>
+                <Social href={me.socialLinks.playStore} label="Google Play"><PlayStoreIcon size={20} /></Social>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+export default function Home() {
+  return (
+    <>
+      <Spotlight />
+      <Navbar name={me.name} initials={me.initials} />
+      <main>
+        <Hero />
+        <div className="border-y border-[var(--line)] bg-[var(--bg-2)] py-5">
+          <div className="marquee">
+            {[0, 1].map((k) => (
+              <div key={k} className="marquee-track" aria-hidden={k === 1}>
+                {techStack.map((t) => (
+                  <span key={t} className="chip"><i className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--teal-2)]" />{t}</span>
+                ))}
               </div>
             ))}
           </div>
         </div>
-      </section>
+        <About />
+        <Specialization />
+        <AndroidApps />
+        <Skills />
+        <Experience />
+        <Projects />
+        <Contact />
+      </main>
 
-      {/* Contact Section */}
-      <section id="contact" className="py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 bg-white/70 dark:bg-slate-800/80 backdrop-blur-md relative z-10 border-t border-violet-100/50 dark:border-slate-700">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 bg-clip-text text-transparent mb-4 sm:mb-6 animate-fade-in-up px-4">
-            Get In Touch
-          </h2>
-          <p className="text-base sm:text-lg text-slate-700 dark:text-slate-300 mb-6 sm:mb-8 animate-fade-in-up animate-delay-100 px-4">
-            I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
-          </p>
-          <div className="flex flex-wrap gap-4 sm:gap-6 justify-center mb-6 sm:mb-8 animate-fade-in-up animate-delay-200 px-4">
-            <a
-              href={personalInfo.socialLinks.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-slate-700 to-slate-800 dark:from-slate-600 dark:to-slate-700 text-white flex items-center justify-center hover:scale-110 hover:rotate-6 hover:from-slate-600 hover:to-slate-700 transition-all duration-300 shadow-lg hover:shadow-xl"
-              aria-label="GitHub"
-            >
-              <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-              </svg>
-            </a>
-            <a
-              href={personalInfo.socialLinks.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-blue-500 to-indigo-500 text-white flex items-center justify-center hover:scale-110 hover:rotate-6 hover:from-blue-400 hover:to-indigo-400 transition-all duration-300 shadow-lg hover:shadow-xl"
-              aria-label="LinkedIn"
-            >
-              <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-              </svg>
-            </a>
-            {personalInfo.socialLinks.twitter && (
-              <a
-                href={personalInfo.socialLinks.twitter}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-sky-400 to-blue-500 text-white flex items-center justify-center hover:scale-110 hover:rotate-6 hover:from-sky-300 hover:to-blue-400 transition-all duration-300 shadow-lg hover:shadow-xl"
-                aria-label="Twitter"
-              >
-                <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
-                </svg>
-              </a>
-            )}
+      <footer className="border-t border-[var(--line)] bg-[var(--bg-2)] py-10">
+        <div className="container-x flex flex-col items-center justify-between gap-6 md:flex-row">
+          <div className="flex items-center gap-3">
+            <span className="logo-mark font-display">{me.initials}</span>
+            <div>
+              <div className="font-display font-bold">{me.name}</div>
+              <div className="text-xs text-[var(--muted)]">{me.title} · {me.location}</div>
+            </div>
           </div>
-          <div className="mt-6 sm:mt-8 flex gap-3 sm:gap-4 justify-center flex-wrap animate-fade-in-up animate-delay-300 px-4">
-            <a
-              href={`mailto:${personalInfo.email}`}
-              className="inline-block w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 bg-gradient-to-r from-blue-500 to-indigo-500 text-white rounded-lg font-medium hover:from-blue-400 hover:to-indigo-400 hover:shadow-xl transition-all duration-300 transform hover:scale-105 shadow-lg text-center"
-            >
-              Send Email
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="py-6 sm:py-8 px-4 sm:px-6 lg:px-8 border-t border-blue-200/50 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm relative z-10">
-        <div className="max-w-7xl mx-auto text-center">
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 px-4">
-            © {new Date().getFullYear()} <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent font-semibold">{personalInfo.name}</span>. All rights reserved.
-          </p>
+          <p className="text-xs text-[var(--muted)]">© {new Date().getFullYear()} {me.name}. All rights reserved.</p>
         </div>
       </footer>
-    </div>
+    </>
   );
 }

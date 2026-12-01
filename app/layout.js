@@ -1,29 +1,21 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const sans = Inter({ variable: "--font-sans-app", subsets: ["latin"] });
+const display = Space_Grotesk({ variable: "--font-display-app", subsets: ["latin"] });
 
 export const metadata = {
-  title: "Dawood Waheed - Full Stack Developer",
-  description: "Portfolio of Dawood Waheed, Full Stack Developer specializing in modern web technologies, AI automation, and real-time applications. Expertise in Next.js, React, Node.js, and database technologies.",
+  title: "Dawood Waheed — Android & Full Stack Developer",
+  description:
+    "Portfolio of Dawood Waheed: Android developer (Kotlin, Jetpack Compose) with AI-powered apps on Google Play, full stack developer (Next.js, Node.js) and specialist in accounting software for marts, pharmaceutical and electrical businesses.",
 };
+
+export const viewport = { themeColor: "#07131b" };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
+    <html lang="en" className={`${sans.variable} ${display.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }

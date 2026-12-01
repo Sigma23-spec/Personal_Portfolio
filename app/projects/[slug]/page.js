@@ -1,50 +1,73 @@
-import projectsData from "../../../lib/projects";
 import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import projectsData from "@/lib/projects";
+import Reveal from "@/components/Reveal";
 
-export default function ProjectPage({ params }) {
-  const { slug } = params;
+export function generateStaticParams() {
+  return projectsData.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
   const project = projectsData.find((p) => p.slug === slug);
+  return { title: project ? `${project.title} — Dawood Waheed` : "Project not found" };
+}
 
-  if (!project) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="max-w-2xl text-center">
-          <h2 className="text-2xl font-semibold mb-4">Project not found</h2>
-          <p className="text-sm text-slate-600 mb-6">The project you requested doesn't exist.</p>
-          <Link href="/" className="inline-block px-4 py-2 bg-blue-600 text-white rounded">Back home</Link>
-        </div>
-      </div>
-    );
-  }
+export default async function ProjectPage({ params }) {
+  const { slug } = await params;
+  const project = projectsData.find((p) => p.slug === slug);
+  if (!project) notFound();
+
+  const href = project.link || project.prototype;
 
   return (
-    <div className="min-h-screen bg-white/50 dark:bg-slate-900 p-6">
-      <div className="max-w-5xl mx-auto">
-        <Link href="/" className="text-sm text-blue-600 hover:underline mb-4 inline-block">← Back</Link>
-        <h1 className="text-3xl font-bold mb-2">{project.title}</h1>
-        <p className="text-sm text-slate-600 mb-4">{project.description}</p>
-        <div className="flex flex-wrap gap-2 mb-6">
-          {project.tech.map((t, i) => (
-            <span key={i} className="px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-sm">
-              {t}
-            </span>
+    <main className="relative min-h-screen overflow-hidden pt-24 pb-20">
+      <div className="bg-grid" />
+      <div className="blob" style={{ width: 420, height: 420, background: "var(--teal)", top: -140, left: -120 }} />
+      <div className="container-x relative max-w-5xl">
+        <Reveal>
+          <Link href="/#projects" className="btn btn-ghost !min-h-0 !px-4 !py-2 text-sm">
+            <ArrowLeft size={16} /> Back to projects
+          </Link>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <span className="eyebrow mt-10"><i /> {project.category}</span>
+          <h1 className="font-display mt-5 text-4xl font-bold tracking-tight sm:text-6xl">
+            <span className="grad-text">{project.title}</span>
+          </h1>
+        </Reveal>
+        <Reveal delay={0.2}>
+          <p className="mt-6 max-w-3xl text-lg leading-8 text-[var(--muted)]">{project.description}</p>
+        </Reveal>
+        <Reveal delay={0.3} className="mt-6 flex flex-wrap gap-2">
+          {project.tech.map((t) => (
+            <span key={t} className="tag !text-sm">{t}</span>
           ))}
-        </div>
-
-        {project.screenshots && project.screenshots.length > 0 ? (
-          <div className="grid gap-4 sm:grid-cols-2">
-            {project.screenshots.map((src, i) => (
-              <a key={i} href={src} target="_blank" rel="noreferrer" className="block overflow-hidden rounded-lg shadow-lg">
-                <img src={src} alt={`${project.title} screenshot ${i + 1}`} className="w-full h-64 object-cover" />
-              </a>
-            ))}
-          </div>
-        ) : (
-          <div className="rounded-lg border border-dashed p-8 text-center text-slate-600">
-            No screenshots available.
-          </div>
+        </Reveal>
+        {href && (
+          <Reveal delay={0.35} className="mt-8">
+            <a href={href} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+              {project.link ? "Open live project" : "View prototype"} <ArrowUpRight size={18} />
+            </a>
+          </Reveal>
         )}
+
+        <Reveal delay={0.4} className="mt-12">
+          {project.screenshots?.length > 0 ? (
+            <div className="grid gap-5 sm:grid-cols-2">
+              {project.screenshots.map((src, i) => (
+                <a key={src} href={src} target="_blank" rel="noreferrer" className="card !p-0">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={src} alt={`${project.title} screenshot ${i + 1}`} className="h-64 w-full object-cover object-top" />
+                </a>
+              ))}
+            </div>
+          ) : (
+            <div className="card text-center text-[var(--muted)]">Screenshots coming soon.</div>
+          )}
+        </Reveal>
       </div>
-    </div>
+    </main>
   );
 }
